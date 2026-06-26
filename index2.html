@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — PlanTrip</title>
+<style>
+  :root {
+    --vert: #1d9e75;
+    --vert-fonce: #0f6e56;
+    --texte: #1c1c1e;
+    --gris: #6b7280;
+    --gris-clair: #f2f2f7;
+    --bordure: #e5e5ea;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--texte);
+    line-height: 1.7;
+    background: #ffffff;
+  }
+
+  .hero {
+    background: linear-gradient(160deg, var(--vert-fonce), var(--vert));
+    color: white;
+    padding: 64px 24px 56px;
+    text-align: center;
+  }
+
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+  }
+
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.85); }
+
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  .contact-box {
+    background: linear-gradient(160deg, #e8f5f0, #f0faf6);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .contact-box p:first-child {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--texte);
+    margin-bottom: 6px;
+  }
+
+  .contact-box p.sub { color: var(--gris); font-size: 14px; margin-bottom: 14px; }
+
+  .contact-box a {
+    display: inline-block;
+    color: white;
+    background: var(--vert);
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+  }
+
+  .faq-search {
+    margin-bottom: 32px;
+  }
+
+  .faq-search input {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 15px;
+    border: 1.5px solid var(--bordure);
+    border-radius: 12px;
+    font-family: inherit;
+    color: var(--texte);
+    background: var(--gris-clair);
+  }
+
+  .faq-search input::placeholder { color: #9a9a9e; }
+  .faq-search input:focus { outline: none; border-color: var(--vert); background: white; }
+
+  h2.theme {
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--vert-fonce);
+    margin: 40px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  h2.theme:first-of-type { margin-top: 0; }
+
+  details {
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  details[open] { border-color: #b8dece; }
+
+  summary {
+    padding: 16px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+  }
+
+  summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--vert);
+    font-weight: 400;
+    flex-shrink: 0;
+    margin-left: 12px;
+    transition: transform 0.2s ease;
+  }
+
+  details[open] summary::after { content: "–"; }
+
+  details .answer {
+    padding: 0 18px 18px;
+    font-size: 14.5px;
+    color: #3a3a3c;
+    background: white;
+  }
+
+  .hidden { display: none; }
+
+  footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--gris);
+    font-size: 13px;
+    border-top: 1px solid var(--bordure);
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding: 48px 20px 40px; }
+    main { padding: 36px 20px 72px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">💬 Aide & Support</div>
+  <h1>Comment pouvons-nous t'aider ?</h1>
+  <p>PlanTrip</p>
+</div>
+
+<main>
+  <div class="contact-box">
+    <p>Tu ne trouves pas ta réponse ?</p>
+    <p class="sub">Notre équipe te répond rapidement par email</p>
+    <a href="mailto:plantrip.app@gmail.com">Nous contacter</a>
+  </div>
+
+  <div class="faq-search">
+    <input type="text" id="recherche" placeholder="🔍 Rechercher dans la FAQ..." oninput="filtrerFAQ()">
+  </div>
+
+  <div id="contenu-faq">
+
+    <h2 class="theme">📱 Mon compte</h2>
+
+    <details class="item">
+      <summary>Comment créer un compte ?</summary>
+      <div class="answer">Depuis l'écran d'accueil, appuie sur "Créer un compte", renseigne ton email, un mot de passe et choisis un nom d'utilisateur unique (@username). Tu peux aussi ajouter une photo de profil, c'est optionnel.</div>
+    </details>
+
+    <details class="item">
+      <summary>J'ai oublié mon mot de passe, comment le réinitialiser ?</summary>
+      <div class="answer">Sur l'écran de connexion, appuie sur "Mot de passe oublié". Un email de réinitialisation te sera envoyé à l'adresse associée à ton compte.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment supprimer mon compte et mes données ?</summary>
+      <div class="answer">Contacte-nous à plantrip.app@gmail.com en précisant l'adresse email de ton compte. Nous procéderons à la suppression définitive de toutes tes données dans un délai raisonnable.</div>
+    </details>
+
+    <h2 class="theme">✈️ Voyages</h2>
+
+    <details class="item">
+      <summary>Comment créer mon premier voyage ?</summary>
+      <div class="answer">Depuis l'accueil, appuie sur "Planifier mon premier voyage", renseigne le nom et les dates, puis ajoute tes étapes une par une avec leurs lieux, hébergements et documents.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment inviter un co-voyageur ?</summary>
+      <div class="answer">Dans ton voyage, ouvre le menu de partage et recherche ton co-voyageur par son @username. Il recevra une invitation à accepter pour rejoindre le voyage et collaborer en temps réel.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment exporter mon itinéraire en PDF ?</summary>
+      <div class="answer">Depuis la fiche de ton voyage, appuie sur "Exporter en PDF" — tu obtiens un récapitulatif complet prêt à imprimer ou partager.</div>
+    </details>
+
+    <h2 class="theme">💰 Budget</h2>
+
+    <details class="item">
+      <summary>Comment créer une fiche budget ?</summary>
+      <div class="answer">Depuis l'onglet Budget, appuie sur "+", choisis ton voyage, ta devise et ton budget prévisionnel.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment partager les dépenses avec mes co-voyageurs ?</summary>
+      <div class="answer">Ajoute tes co-voyageurs à la fiche budget par leur @username. Chacun peut ajouter ses dépenses, et l'app calcule automatiquement qui doit rembourser qui.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment me faire rembourser ?</summary>
+      <div class="answer">Dans le résumé des soldes, utilise les boutons Lydia, PayPal ou Revolut pour envoyer une demande de paiement directement au co-voyageur concerné, ou marque le remboursement comme effectué manuellement.</div>
+    </details>
+
+    <h2 class="theme">🌍 Découvrir</h2>
+
+    <details class="item">
+      <summary>Comment ajouter un lieu à mon voyage depuis Découvrir ?</summary>
+      <div class="answer">Ouvre la fiche du lieu qui t'intéresse et appuie sur "+ Ajouter à mon voyage". Choisis le voyage et l'étape concernée — le lieu est ajouté avec toutes ses informations.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment rendre mon itinéraire public ?</summary>
+      <div class="answer">Dans les options de ton voyage, active "Rendre public" — tes étapes et lieux deviendront visibles dans l'onglet Itinéraires de Découvrir (tes notes privées et documents restent toujours confidentiels).</div>
+    </details>
+
+    <details class="item">
+      <summary>Je veux signaler un contenu inapproprié, comment faire ?</summary>
+      <div class="answer">Sur la fiche concernée, ouvre le menu "..." et choisis "Signaler". Notre équipe de modération examinera ton signalement rapidement.</div>
+    </details>
+
+    <h2 class="theme">🔧 Général</h2>
+
+    <details class="item">
+      <summary>L'app fonctionne-t-elle sans connexion internet ?</summary>
+      <div class="answer">Certaines données restent consultables hors ligne, mais la synchronisation, les invitations et les fonctionnalités collaboratives nécessitent une connexion internet.</div>
+    </details>
+
+    <details class="item">
+      <summary>Comment vous signaler un bug ou suggérer une amélioration ?</summary>
+      <div class="answer">Écris-nous à plantrip.app@gmail.com en décrivant le problème ou ton idée — on lit tout !</div>
+    </details>
+
+  </div>
+
+  <p id="aucun-resultat" class="hidden" style="text-align:center; color:#9a9a9e; padding:24px 0;">Aucun résultat pour cette recherche.</p>
+</main>
+
+<footer>
+  © 2026 PlanTrip — Tous droits réservés
+</footer>
+
+<script>
+function filtrerFAQ() {
+  const requete = document.getElementById('recherche').value.toLowerCase().trim();
+  const items = document.querySelectorAll('.item');
+  const themes = document.querySelectorAll('.theme');
+  let aucunResultatGlobal = true;
+
+  items.forEach(item => {
+    const texte = item.textContent.toLowerCase();
+    const correspond = texte.includes(requete);
+    item.classList.toggle('hidden', !correspond);
+    if (correspond) aucunResultatGlobal = false;
+  });
+
+  themes.forEach(theme => {
+    let element = theme.nextElementSibling;
+    let aUnVisible = false;
+    while (element && !element.classList.contains('theme')) {
+      if (element.classList.contains('item') && !element.classList.contains('hidden')) {
+        aUnVisible = true;
+      }
+      element = element.nextElementSibling;
+    }
+    theme.classList.toggle('hidden', !aUnVisible);
+  });
+
+  document.getElementById('aucun-resultat').classList.toggle('hidden', !aucunResultatGlobal);
+}
+</script>
+
+</body>
+</html>
